@@ -5,6 +5,12 @@
 </div>
 
 ---
+<p align="center">
+  <a href="https://sonarcloud.io/summary/new_code?id=TaliskerMan_ModFS"><img src="https://sonarcloud.io/api/project_badges/measure?project=TaliskerMan_ModFS&metric=alert_status" alt="Quality Gate Status"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=TaliskerMan_ModFS"><img src="https://sonarcloud.io/api/project_badges/measure?project=TaliskerMan_ModFS&metric=security_rating" alt="Security Rating"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=TaliskerMan_ModFS"><img src="https://sonarcloud.io/api/project_badges/measure?project=TaliskerMan_ModFS&metric=reliability_rating" alt="Reliability Rating"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=TaliskerMan_ModFS"><img src="https://sonarcloud.io/api/project_badges/measure?project=TaliskerMan_ModFS&metric=sqale_rating" alt="Maintainability Rating"></a>
+</p>
 
 **ModFS** is a **macOS (Apple Silicon)** front end for the incredibly fast [FSearch](https://github.com/cboxdoerfer/fsearch) file-search engine, built with the **Flutter** framework over the original FSearch C indexer via Dart FFI. It brings FSearch's instant, index-backed file search to macOS while reusing the proven C backend.
 
