@@ -108,7 +108,10 @@ if [[ -n "${SONAR_TOKEN:-}" ]]; then
         gate_failed "SonarQube quality gate did not pass (see $OUT_DIR/sonarqube.log)"
     fi
 elif [[ "$SONAR_HOST_URL" == "https://sonarcloud.io" ]]; then
-    if curl -fsSL "https://sonarcloud.io/api/qualitygates/project_status?projectKey=${SONAR_PROJECT_KEY}" \
+    # Change Comment (2026-11-28, shell:S6506 / CP-ChangeComments): Enforce HTTPS
+    # + TLS 1.2+ and disable redirects (-L removed) so curl cannot downgrade to HTTP.
+    if curl --proto '=https' --tlsv1.2 -fsS \
+        "https://sonarcloud.io/api/qualitygates/project_status?projectKey=${SONAR_PROJECT_KEY}" \
         > "$OUT_DIR/sonarqube.log" 2>&1 \
         && grep -q '"status":"OK"' "$OUT_DIR/sonarqube.log"; then
         record SONARQUBE "Quality gate passed (https://sonarcloud.io/dashboard?id=$SONAR_PROJECT_KEY)"
