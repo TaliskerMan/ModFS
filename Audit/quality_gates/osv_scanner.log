@@ -1,5 +1,5 @@
 Starting filesystem walk for root: /
 Scanned /Users/charlestalk/AntiGravity/ModFS/pubspec.lock file and found 61 packages
-End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 2.345625ms elapsed, 2.346ms wall time
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 2.462292ms elapsed, 2.462ms wall time
 
 No issues found

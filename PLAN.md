@@ -20,5 +20,5 @@ libraries from source for macOS 14 instead of bundling Homebrew's (macOS 27).
 - [x] Snyk authenticated on the build Mac (`snyk auth`)
 - [x] build_deps.sh run on the Mac (PCRE2 10.49, ICU 78.3, GLib 2.90.1)
 - [x] Quality gates pass (analyze, tests, C core meson tests, SonarCloud `OK` 0/0/0, Snyk Code & OSS, OSV, Grype)
-- [x] Signed, notarized DMG (`d893b48a-cc43-48a8-9056-7749d044fdbb`); NOBuilds drop (`~/NOBuilds/ModFS-macOS-11-28-2026-v1.0.4+41/`)
-- [x] Commit, push, GitHub release `v1.0.4+41` published; website updated (`https://nordheim.online/modfs/`)
+- [x] Signed, notarized DMG (`7aeb3723-d120-45a9-a2d6-43b61ac78370`); NOBuilds drop (`~/NOBuilds/ModFS-macOS-11-28-2026-v1.0.4+42/`)
+- [x] Commit, push, GitHub release `v1.0.4+42` published; website updated (`https://nordheim.online/modfs/`)

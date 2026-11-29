@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.4+42] - 2026-11-28
+### Fixed
+- **SonarCloud Quality Gate (`shell:S6506`, PR #2):** Enforced HTTPS + TLS 1.2+ without redirects (`curl --proto '=https' --tlsv1.2 -fsS`) in `scripts/macos/quality_gates.sh` so `TaliskerMan_ModFS` passes SonarCloud Quality Gate with `0` open issues across all severities.
+- **Clean Merged-Main Release Rebuild (`v1.0.4+42`):** Rebuilt, signed, notarized (Submission ID `7aeb3723-d120-45a9-a2d6-43b61ac78370`, status `Accepted`), stapled, Gatekeeper-verified, staged in `~/NOBuilds/ModFS-macOS-11-28-2026-v1.0.4+42/`, and published to GitHub Releases directly from clean merged `main`.
+
 ## [1.0.4+41] - 2026-11-28
 ### Added
 - **Official macOS Release (`v1.0.4+41` — Apple Silicon, macOS 14+):** Built, inside-out Developer ID signed (`Developer ID Application: Charles Talk (89B5GL8WMK)`), Apple notarized (Submission ID `d893b48a-cc43-48a8-9056-7749d044fdbb`, status `Accepted`), stapled, Gatekeeper (`spctl --assess`) verified, SHA-512 checksummed, staged in `~/NOBuilds/ModFS-macOS-11-28-2026-v1.0.4+41/`, and published to GitHub Releases rolling up all `1.0.4+39` and `1.0.4+40` security, SonarCloud, and Snyk remediations.

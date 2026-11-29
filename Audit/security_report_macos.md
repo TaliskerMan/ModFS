@@ -1,7 +1,7 @@
-# ModFS 1.0.4+41 — macOS (Apple Silicon) security and quality report
+# ModFS 1.0.4+42 — macOS (Apple Silicon) security and quality report
 
 **Date:** 2026-11-28  
-**Gates run:** 2026-11-29T00:58:37Z on commit d4ee2c5 + uncommitted changes  
+**Gates run:** 2026-11-29T01:27:50Z on commit cb89990 + uncommitted changes  
 **Requires:** macOS 14.0 or later on Apple Silicon (arm64 only)
 
 ## Quality gates (all must pass before the build continues)
@@ -39,7 +39,7 @@ Other shared libraries copied into the app: none (the core uses only macOS syste
 - Authority=Developer ID Certification Authority
 - Authority=Apple Root CA
 - Notarization ticket: The validate action worked!
-- DMG SHA-512: `d3c2e9771278b28280d00eb4df48a39ea5bc6849d359ea874c2a0ceb0d7594ab89e1ecf82f7cb523e61bcfb81b6379fde640ce96390d4e6f88b4c116c3b63c32`
+- DMG SHA-512: `c1d72d54f94645b477e274a52307ceb06630f1184e1a3d89ce2c6cf0f3422f13183c0fc8b7ba1a3593fbe3bc6cc5161d3c644452f3315a77d9b419a98592e2a4`
 
 ## What ModFS does with your data
 
