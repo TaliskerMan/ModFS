@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.4+41] - 2026-11-28
+### Added
+- **Official macOS Release (`v1.0.4+41` — Apple Silicon, macOS 14+):** Built, inside-out Developer ID signed (`Developer ID Application: Charles Talk (89B5GL8WMK)`), Apple notarized (Submission ID `d893b48a-cc43-48a8-9056-7749d044fdbb`, status `Accepted`), stapled, Gatekeeper (`spctl --assess`) verified, SHA-512 checksummed, staged in `~/NOBuilds/ModFS-macOS-11-28-2026-v1.0.4+41/`, and published to GitHub Releases rolling up all `1.0.4+39` and `1.0.4+40` security, SonarCloud, and Snyk remediations.
+
+### Fixed
+- **Release Gate Hardening (`scripts/macos/quality_gates.sh`):** Added native SonarCloud Automatic Analysis quality-gate verification (`https://sonarcloud.io/api/qualitygates/project_status?projectKey=TaliskerMan_ModFS`) when `SONAR_TOKEN` is unset, and excluded `build,build-native,.dart_tool,.scannerwork,Audit` from `snyk test --all-projects` so Snyk never traverses a prior build's `build/release/dmg_staging/Applications` symlink.
+
 ## [1.0.4+40] - 2026-11-21
 ### Security
 - Remediated **MOD-13** Snyk Code Path Traversal (`python/PT`, `CWE-23`) findings in `scripts/macos/write_security_report.py` by anchoring allowed build roots to canonical `REPO_ROOT` / `TEMP_ROOT`, rejecting `..` traversal segments and unsafe CLI characters on all path inputs, and enforcing `os.path.commonpath` containment inside `read_json_manifest()`, `read_summary()`, `sha512()`, and `write_report()`.

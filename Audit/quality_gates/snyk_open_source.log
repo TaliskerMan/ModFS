@@ -6,7 +6,7 @@
 ===== DEBUG INFORMATION START =====
 [COULD NOT RUN gradle -v]
 
->>> command: gradle snykResolvedDepsJson -q --project-dir /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/android --no-daemon -Dorg.gradle.parallel= -Dorg.gradle.console=plain -I /private/var/folders/ns/kgnb2ty54vb4ctw1l78y7xvc0000gn/T/tmp-54408-0AlRgwsL3EFO--init.gradle
+>>> command: gradle snykResolvedDepsJson -q --project-dir /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/android --no-daemon -Dorg.gradle.parallel= -Dorg.gradle.console=plain -I /private/var/folders/ns/kgnb2ty54vb4ctw1l78y7xvc0000gn/T/tmp-26061-qvxjEkqVi1Jo--init.gradle
 >>> exit code: -2
 >>> stdout:
 
@@ -27,7 +27,7 @@ message from above, starting with ===== DEBUG INFORMATION START =====.
 ===== DEBUG INFORMATION START =====
 [COULD NOT RUN gradle -v]
 
->>> command: gradle snykResolvedDepsJson -q --project-dir /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/example/android --no-daemon -Dorg.gradle.parallel= -Dorg.gradle.console=plain -I /private/var/folders/ns/kgnb2ty54vb4ctw1l78y7xvc0000gn/T/tmp-54408-wROkXbIQCrUV--init.gradle
+>>> command: gradle snykResolvedDepsJson -q --project-dir /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/example/android --no-daemon -Dorg.gradle.parallel= -Dorg.gradle.console=plain -I /private/var/folders/ns/kgnb2ty54vb4ctw1l78y7xvc0000gn/T/tmp-26061-pnwB22BgPZPa--init.gradle
 >>> exit code: -2
 >>> stdout:
 
@@ -68,7 +68,7 @@ OS:           Mac OS X 27.0.1 aarch64
 
 
 
->>> command: /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/java/gradlew snykResolvedDepsJson -q --project-dir /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/java --no-daemon -Dorg.gradle.parallel= -Dorg.gradle.console=plain -I /private/var/folders/ns/kgnb2ty54vb4ctw1l78y7xvc0000gn/T/tmp-54408-DwN6ypN2dzko--init.gradle --no-configuration-cache
+>>> command: /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/java/gradlew snykResolvedDepsJson -q --project-dir /Users/charlestalk/AntiGravity/ModFS/linux/flutter/ephemeral/.plugin_symlinks/jni/java --no-daemon -Dorg.gradle.parallel= -Dorg.gradle.console=plain -I /private/var/folders/ns/kgnb2ty54vb4ctw1l78y7xvc0000gn/T/tmp-26061-Qqwjpm29rF6q--init.gradle --no-configuration-cache
 >>> exit code: 1
 >>> stdout:
 
@@ -91,7 +91,7 @@ BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsup
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1s
+BUILD FAILED in 2s
 
 
 ===== DEBUG INFORMATION END =====
@@ -200,3 +200,6 @@ Tested 5 projects, no vulnerable paths were found.
 
 
 
+
+You have reached your monthly limit of 200 private tests for your taliskerman org.
+To learn more about our plans and increase your tests limit visit https://snyk.io/plans.

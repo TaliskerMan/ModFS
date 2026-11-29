@@ -1,7 +1,7 @@
-# ModFS 1.0.4+38 — macOS (Apple Silicon) security and quality report
+# ModFS 1.0.4+41 — macOS (Apple Silicon) security and quality report
 
-**Date:** 2026-10-17  
-**Gates run:** 2026-10-17T13:06:57Z on commit 0bb99b9 + uncommitted changes  
+**Date:** 2026-11-28  
+**Gates run:** 2026-11-29T00:58:37Z on commit d4ee2c5 + uncommitted changes  
 **Requires:** macOS 14.0 or later on Apple Silicon (arm64 only)
 
 ## Quality gates (all must pass before the build continues)
@@ -9,9 +9,9 @@
 | Gate | Result |
 |---|---|
 | Dart analyzer (`flutter analyze`) | No issues found |
-| Dart tests (`flutter test`) | +15: All tests passed! |
+| Dart tests (`flutter test`) | +16: All tests passed! |
 | C core tests (`meson test`) | Ok: 5  passed, Fail: 0  |
-| SonarQube | Quality gate passed (http://localhost:9000/dashboard?id=TaliskerMan_ModFS) |
+| SonarQube | Quality gate passed (https://sonarcloud.io/dashboard?id=TaliskerMan_ModFS) |
 | Snyk Code (SAST) | No issues at severity medium or above |
 | Snyk Open Source | No vulnerable dependencies at severity medium or above |
 | OSV-Scanner (pubspec.lock) | No known vulnerabilities in pubspec.lock |
@@ -39,7 +39,7 @@ Other shared libraries copied into the app: none (the core uses only macOS syste
 - Authority=Developer ID Certification Authority
 - Authority=Apple Root CA
 - Notarization ticket: The validate action worked!
-- DMG SHA-512: `25b562c2269078e78e467358a00151d2cd54597841c152af8f929acf16fa8b0040439ad1369bc4aa435f3f9323eaad864339c8af563d56a4d2e3bc7e7381389f`
+- DMG SHA-512: `d3c2e9771278b28280d00eb4df48a39ea5bc6849d359ea874c2a0ceb0d7594ab89e1ecf82f7cb523e61bcfb81b6379fde640ce96390d4e6f88b4c116c3b63c32`
 
 ## What ModFS does with your data
 

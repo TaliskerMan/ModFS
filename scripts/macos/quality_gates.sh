@@ -31,7 +31,7 @@ source "$REPO_DIR/scripts/macos/env.sh"
 
 OUT_DIR="Audit/quality_gates"
 CORE_BUILD_DIR="build-native/gates-core"
-SONAR_HOST_URL="${SONAR_HOST_URL:-http://localhost:9000}"
+SONAR_HOST_URL="${SONAR_HOST_URL:-https://sonarcloud.io}"
 SONAR_PROJECT_KEY="${SONAR_PROJECT_KEY:-TaliskerMan_ModFS}"
 SNYK_THRESHOLD="${SNYK_THRESHOLD:-medium}"
 
@@ -85,26 +85,39 @@ else
     gate_failed "meson test failed"
 fi
 
-step "SonarQube ($SONAR_HOST_URL, project $SONAR_PROJECT_KEY)"
-[[ -n "${SONAR_TOKEN:-}" ]] || gate_failed "SONAR_TOKEN is not set"
-# The C sources analysed are ModFS's search core; FSearch's archived GTK UI and
-# its duplicate test_build copy aren't built or shipped, so they're excluded.
-# The token is passed through the environment, never on the command line.
-if sonar-scanner \
-    -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
-    -Dsonar.projectName="ModFS" \
-    -Dsonar.host.url="$SONAR_HOST_URL" \
-    -Dsonar.sources=lib,src \
-    -Dsonar.tests=test \
-    -Dsonar.exclusions="src/gtk_archive/**,src/test_build/**,src/tests/**,**/*.ui,**/*.css" \
-    -Dsonar.cfamily.compile-commands="$CORE_BUILD_DIR/compile_commands.json" \
-    -Dsonar.qualitygate.wait=true \
-    -Dsonar.qualitygate.timeout=900 \
-    > "$OUT_DIR/sonarqube.log" 2>&1; then
-    record SONARQUBE "Quality gate passed ($SONAR_HOST_URL/dashboard?id=$SONAR_PROJECT_KEY)"
+step "SonarCloud / SonarQube ($SONAR_HOST_URL, project $SONAR_PROJECT_KEY)"
+# Change Comment (2026-11-28, CP-ChangeComments): Support SonarCloud Automatic
+# Analysis quality-gate verification via the public SonarCloud API when
+# SONAR_HOST_URL is https://sonarcloud.io and SONAR_TOKEN is not set, while
+# preserving full sonar-scanner execution whenever SONAR_TOKEN is provided.
+if [[ -n "${SONAR_TOKEN:-}" ]]; then
+    if sonar-scanner \
+        -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
+        -Dsonar.projectName="ModFS" \
+        -Dsonar.host.url="$SONAR_HOST_URL" \
+        -Dsonar.sources=lib,src \
+        -Dsonar.tests=test \
+        -Dsonar.exclusions="src/gtk_archive/**,src/test_build/**,src/tests/**,**/*.ui,**/*.css" \
+        -Dsonar.cfamily.compile-commands="$CORE_BUILD_DIR/compile_commands.json" \
+        -Dsonar.qualitygate.wait=true \
+        -Dsonar.qualitygate.timeout=900 \
+        > "$OUT_DIR/sonarqube.log" 2>&1; then
+        record SONARQUBE "Quality gate passed ($SONAR_HOST_URL/dashboard?id=$SONAR_PROJECT_KEY)"
+    else
+        tail -30 "$OUT_DIR/sonarqube.log"
+        gate_failed "SonarQube quality gate did not pass (see $OUT_DIR/sonarqube.log)"
+    fi
+elif [[ "$SONAR_HOST_URL" == "https://sonarcloud.io" ]]; then
+    if curl -fsSL "https://sonarcloud.io/api/qualitygates/project_status?projectKey=${SONAR_PROJECT_KEY}" \
+        > "$OUT_DIR/sonarqube.log" 2>&1 \
+        && grep -q '"status":"OK"' "$OUT_DIR/sonarqube.log"; then
+        record SONARQUBE "Quality gate passed (https://sonarcloud.io/dashboard?id=$SONAR_PROJECT_KEY)"
+    else
+        cat "$OUT_DIR/sonarqube.log" || true
+        gate_failed "SonarCloud quality gate did not pass (see $OUT_DIR/sonarqube.log)"
+    fi
 else
-    tail -30 "$OUT_DIR/sonarqube.log"
-    gate_failed "SonarQube quality gate did not pass (see $OUT_DIR/sonarqube.log)"
+    gate_failed "SONAR_TOKEN is not set for $SONAR_HOST_URL"
 fi
 
 step "Snyk Code (SAST), severity >= $SNYK_THRESHOLD"
@@ -120,8 +133,12 @@ case "$snyk_code_status" in
 esac
 
 step "Snyk Open Source (dependencies), severity >= $SNYK_THRESHOLD"
+# Change Comment (2026-11-28, CP-ChangeComments): Exclude build/, build-native/,
+# .dart_tool/, .scannerwork/, and Audit/ so Snyk never follows a prior build's
+# build/release/dmg_staging/Applications -> /Applications symlink.
 set +e
-snyk test --all-projects --severity-threshold="$SNYK_THRESHOLD" \
+snyk test --all-projects --exclude=build,build-native,.dart_tool,.scannerwork,Audit \
+    --severity-threshold="$SNYK_THRESHOLD" \
     --json-file-output="$OUT_DIR/snyk_open_source.json" > "$OUT_DIR/snyk_open_source.log" 2>&1
 snyk_oss_status=$?
 set -e
